@@ -1,6 +1,6 @@
 # AI-Powered Clinic Management System — React + Spring Boot
 
-Your original Spring Boot + Thymeleaf app, converted to a **React (Vite) frontend** and a **Spring Boot REST API**. Business logic (services, repositories, entities, Naive Bayes prediction, slot generation) is unchanged; Thymeleaf views were replaced by JSON endpoints.
+A clinic management app with a **React (Vite) frontend** and a **Spring Boot REST API**. Patients can predict a likely condition from symptoms (Naive Bayes), pick a doctor and book a time slot. Admins manage doctors, slots, appointments and patient records.
 
 ## Architecture
 ```
@@ -15,7 +15,7 @@ docker-compose.yml  optional Postgres + backend + frontend
 **Technologies:** Java 17, Spring Boot 4, Spring Data JPA/Hibernate, PostgreSQL, Maven, React, Vite, Axios, React Router, Bootstrap 5 + Bootstrap Icons.
 
 ## Run locally
-**1. PostgreSQL** – create a database (`clinic_db`) or use your Neon URL. Existing tables/records are reused (`ddl-auto=update`).
+**1. PostgreSQL** – create a database (`clinic_db`) or use your Neon URL. Tables are created/updated automatically (`ddl-auto=update`).
 
 **2. Backend** (needs Java 17)
 ```bash
@@ -39,7 +39,7 @@ npm run dev                     # http://localhost:5173
 - `SessionInterceptor` protects `/api/**`: 401 when logged out, 403 for non-admins on `/api/admin/**`. React `ProtectedRoute` mirrors this in the UI (patient routes vs. admin routes).
 - CORS allows the origins in `CORS_ALLOWED_ORIGINS` with credentials. For a cross-domain deployment set `SESSION_COOKIE_SAMESITE=None` and `SESSION_COOKIE_SECURE=true` (HTTPS).
 
-## Default access (from your existing `DataInitializer`)
+## Default access
 | Role | Username | Password |
 |---|---|---|
 | Admin | `admin` | `admin123` |
@@ -47,27 +47,29 @@ npm run dev                     # http://localhost:5173
 
 Seeded only if those users don't exist. Change these before any real deployment.
 
-## Page mapping
-| Thymeleaf template | React page |
+## Pages
+| Feature | React page |
 |---|---|
-| login / register | `pages/Login`, `pages/Register` |
-| dashboard | `pages/Dashboard` |
-| predict / result | `pages/Predict`, `pages/PredictResult` |
-| select-doctor / select-slot | `pages/SelectDoctor`, `pages/SelectSlot` |
-| appointments | `pages/Appointments` |
-| admin-dashboard / add-doctor / view-doctors | `pages/admin/AdminDashboard`, `DoctorForm`, `ViewDoctors` |
+| Login / Register | `pages/Login`, `pages/Register` |
+| Dashboard | `pages/Dashboard` |
+| Symptom prediction / result | `pages/Predict`, `pages/PredictResult` |
+| Select doctor / select slot | `pages/SelectDoctor`, `pages/SelectSlot` |
+| Appointments (view, cancel) | `pages/Appointments` |
+| Admin dashboard / add doctor / view doctors | `pages/admin/AdminDashboard`, `DoctorForm`, `ViewDoctors` |
 
-**UI refresh (on request):** a shared top navigation bar on every logged-in page, softer cards and shadows, cleaner tables, rounded controls and the Inter font (`frontend/src/styles/polish.css` — delete that import in `main.jsx` to get the original look back). Original layout, colours and icons are kept.
+**UI:** a shared top navigation bar on every logged-in page, soft cards and shadows, clean tables, rounded controls and the Inter font (`frontend/src/styles/polish.css`). Each page's styles live in `frontend/src/styles/` (scoped per page) and icons come from Bootstrap Icons.
 
-Each page's CSS was copied from its template's `<style>` block into `frontend/src/styles/` (scoped per page). Icons are the same Bootstrap Icons.
+## Features
+- **Patient:** register/login, dashboard, AI symptom prediction, doctor and slot selection, appointment booking and cancellation, profile (click your name in the navbar).
+- **Admin:** dashboard statistics, add/edit/delete doctors, time-slot management, all appointments, patient records.
 
-## Intentional changes — please review
-1. **Passwords are now BCrypt-hashed.** Your DB had plain-text passwords. Existing accounts still log in and are upgraded to BCrypt on their next successful login. (Only `spring-security-crypto` was added, not full Spring Security.)
-2. **Self-registration is PATIENT only.** The old form let anyone register as ADMIN; the server now ignores any role from the client. The "Register As" box shows Patient only.
-3. **Features that did not exist in the original code but were in your list were added** (same styling): cancel appointment, patient profile (click your name in the navbar), edit doctor, admin time-slot management, admin "All Appointments", admin "Patient Records", extra dashboard statistics.
-4. Deleting a doctor who has appointments now returns a clear message (409) instead of a database error.
-5. Booking validates that the date is not in the past and the slot belongs to the doctor.
-6. Thymeleaf dependency, templates and `PageController` were removed (replaced by React).
+## Security & behaviour notes
+1. **Passwords are BCrypt-hashed.** Older plain-text accounts still log in and are upgraded to BCrypt on their next successful login. (Only `spring-security-crypto` is used, not full Spring Security.)
+2. **Self-registration is PATIENT only.** The server ignores any role sent by the client.
+3. Deleting a doctor who has appointments returns a clear message (409) instead of a database error.
+4. Booking validates that the date is not in the past and the slot belongs to the doctor.
 
-## Known limitation (unchanged from the original)
+## Known limitation
 A time slot has a single `booked` flag, not a per-date one, so once booked it is unavailable on every date until the appointment is cancelled.
+
+Repo: [https://github.com/Saurabh9922/clinic-management-react-springboot](https://github.com/Saurabh9922/clinic-management-react-springboot)

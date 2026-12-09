@@ -1,0 +1,4 @@
+/* Shared by every page. Page-specific rules are copied verbatim from the original
+   Thymeleaf <style> blocks and scoped by a wrapper class so they cannot clash. */
+.page-app { background: #f0f4f8; min-height: 100vh; }
+.spinner-wrap { display: flex; justify-content: center; padding: 3rem 0; }

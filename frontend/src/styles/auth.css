@@ -1,0 +1,8 @@
+/* login.html / register.html */
+.page-auth { background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%); min-height: 100vh; display: flex; align-items: center; }
+.page-auth .card { border: none; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.page-auth .card-header { background: linear-gradient(135deg, #1a73e8, #0d47a1); border-radius: 16px 16px 0 0 !important; }
+.page-auth .btn-primary { background: linear-gradient(135deg, #1a73e8, #0d47a1); border: none; }
+.page-auth .btn-primary:hover { background: linear-gradient(135deg, #1558b0, #083378); }
+.page-auth .btn-success { background: linear-gradient(135deg, #28a745, #1e7e34); border: none; }
+.page-auth .form-control:focus, .page-auth .form-select:focus { border-color: #1a73e8; box-shadow: 0 0 0 0.2rem rgba(26,115,232,.25); }

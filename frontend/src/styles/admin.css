@@ -1,0 +1,11 @@
+/* admin-dashboard.html */
+.page-admin-dashboard .navbar, .page-admin-nav .navbar { background: linear-gradient(135deg, #d32f2f, #b71c1c); }
+.page-admin-dashboard .stat-card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.page-admin-dashboard .action-card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform .2s, box-shadow .2s; text-decoration: none; color: inherit; }
+.page-admin-dashboard .action-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); color: inherit; }
+.page-admin-dashboard .icon-circle { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1rem; }
+
+/* add-doctor.html */
+.page-add-doctor .card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.page-add-doctor .card-header { background: linear-gradient(135deg, #d32f2f, #b71c1c); border-radius: 16px 16px 0 0 !important; }
+.page-add-doctor .form-control:focus, .page-add-doctor .form-select:focus { border-color: #1a73e8; box-shadow: 0 0 0 0.2rem rgba(26,115,232,.25); }

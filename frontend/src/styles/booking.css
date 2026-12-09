@@ -1,0 +1,14 @@
+/* select-doctor.html */
+.page-select-doctor .card, .page-select-slot .card, .page-profile .card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.page-select-doctor .doctor-card { border: 2px solid #e9ecef; border-radius: 14px; transition: all .2s; }
+.page-select-doctor .doctor-card:hover { border-color: #1a73e8; box-shadow: 0 8px 24px rgba(26,115,232,.15); transform: translateY(-4px); }
+.page-select-doctor .badge-spec { font-size: 0.78rem; padding: 5px 12px; border-radius: 20px; }
+.step-badge { background: #1a73e8; color: white; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; }
+
+/* select-slot.html */
+.page-select-slot .slot-wrapper { margin-bottom: 8px; }
+.page-select-slot .slot-label { display: flex; align-items: center; gap: 10px; border: 2px solid #e9ecef; border-radius: 10px; padding: 10px 14px; cursor: pointer; transition: all .2s; margin-bottom: 0; width: 100%; }
+.page-select-slot .slot-label:hover { border-color: #1a73e8; background: #e8f0fe; }
+.page-select-slot input[type=radio]:checked + .slot-label { border-color: #1a73e8; background: #e8f0fe; font-weight: 600; }
+.page-select-slot .slot-booked .slot-label { opacity: .5; cursor: not-allowed; background: #f8f9fa !important; border-color: #dee2e6 !important; }
+.page-select-slot .form-control:focus { border-color: #1a73e8; box-shadow: 0 0 0 0.2rem rgba(26,115,232,.25); }

@@ -1,0 +1,59 @@
+/* Professional theme layer — loaded last, refines the original page styles. */
+:root { --brand: #1a73e8; --brand-dark: #0d47a1; --ink: #1f2a44; --muted: #6b7690; --line: #e6eaf2; }
+
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em; }
+.text-muted { color: var(--muted) !important; }
+
+.page-app { background: #f4f6fb; }
+.page-app .container.py-5 { padding-top: 2.5rem !important; max-width: 1080px; }
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.app-nav { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); box-shadow: 0 2px 12px rgba(13,71,161,.25); position: sticky; top: 0; z-index: 100; }
+.app-nav-admin { background: linear-gradient(135deg, #d32f2f, #a31515); box-shadow: 0 2px 12px rgba(163,21,21,.25); }
+.app-nav .container { max-width: 1080px; }
+.app-brand { color: #fff; font-weight: 700; font-size: 1.15rem; }
+.app-link { color: rgba(255,255,255,.78); text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: .92rem; font-weight: 500; transition: background .15s, color .15s; }
+.app-link:hover { color: #fff; background: rgba(255,255,255,.12); }
+.app-link.active { color: #fff; background: rgba(255,255,255,.2); }
+.app-user { color: rgba(255,255,255,.85); font-size: .92rem; }
+.app-user:hover { color: #fff; }
+
+/* ── Cards ────────────────────────────────────────────────── */
+.page-app .card { border: 1px solid var(--line) !important; border-radius: 14px !important; box-shadow: 0 1px 3px rgba(31,42,68,.05), 0 8px 24px rgba(31,42,68,.05) !important; }
+.page-app .card-header { border-radius: 14px 14px 0 0 !important; }
+.page-dashboard .feature-card:hover, .page-admin-dashboard .action-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(31,42,68,.12) !important; border-color: #cfd8ea !important; }
+.page-dashboard .icon-circle, .page-admin-dashboard .icon-circle { border-radius: 16px; }
+.page-admin-dashboard .stat-card h2 { font-size: 2rem; }
+
+.page-select-doctor .doctor-card, .page-result .doctor-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 3px rgba(31,42,68,.05); }
+.page-select-doctor .doctor-card:hover, .page-result .doctor-card:hover { border-color: #b9cdf2; box-shadow: 0 10px 28px rgba(26,115,232,.14); }
+
+/* ── Controls ─────────────────────────────────────────────── */
+.page-app .btn, .page-auth .btn { border-radius: 10px; font-weight: 600; }
+.page-app .btn-sm { padding: .35rem .8rem; }
+.form-control, .form-select, .input-group-text { border-color: #d7deea; }
+.form-control, .form-select { border-radius: 0 10px 10px 0; }
+.form-control:not(.input-group .form-control), .form-select:not(.input-group .form-select) { border-radius: 10px; }
+.input-group > .input-group-text:first-child { border-radius: 10px 0 0 10px; background: #f6f8fc; color: var(--muted); }
+.page-app .alert, .page-auth .alert { border: 0; border-radius: 12px; }
+
+/* ── Tables ───────────────────────────────────────────────── */
+.page-table .table th { background: #f6f8fc; color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+.page-table .table td { padding: 14px 12px; vertical-align: middle; border-color: #eef1f7; }
+.page-table .table-hover tbody tr:hover { background: #f4f8ff; }
+.page-table .card { overflow: hidden; }
+
+/* ── Prediction & booking ─────────────────────────────────── */
+.page-predict .card-header, .page-result .disease-banner { background: linear-gradient(135deg, #6f42c1, #4a2c8a); }
+.page-predict .symptom-item { background: #fff; border-width: 1.5px; }
+.page-result .disease-banner { box-shadow: 0 12px 30px rgba(111,66,193,.28); }
+.page-select-slot .slot-label { border-width: 1.5px; background: #fff; }
+
+/* ── Auth ─────────────────────────────────────────────────── */
+.page-auth { background: radial-gradient(circle at 20% 10%, #3b8cf5 0%, #1a73e8 35%, #0b3a8a 100%); }
+.page-auth .card { border: 0 !important; border-radius: 20px !important; box-shadow: 0 30px 70px rgba(5,25,70,.4) !important; overflow: hidden; }
+.page-auth .card-header { border-radius: 0 !important; }
+.page-auth .btn-primary, .page-auth .btn-success { box-shadow: 0 6px 16px rgba(26,115,232,.3); }
+
+@media (max-width: 576px) { .app-links { order: 3; width: 100%; overflow-x: auto; } }

@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://clinic-backend-nbn5.onrender.com/api/:path*"
+    }
+  ]
+}

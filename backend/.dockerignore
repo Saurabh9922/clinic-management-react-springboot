@@ -1,2 +1,6 @@
-target
-.git
+
+target/
+.git/
+.idea/
+*.iml
+*.log

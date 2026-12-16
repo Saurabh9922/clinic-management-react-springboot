@@ -1,8 +1,8 @@
 <h1 align="center">🏥 AI-Powered Clinic Management System</h1>
 
-### Intelligent Disease Prediction • Online Appointment Booking • React • Spring Boot • Docker • CI
+### Full Stack Healthcare Application • AI-Based Disease Prediction • React • Spring Boot • Docker • CI
 
-A full-stack healthcare web application that combines **Artificial Intelligence**, a **React** frontend and a **Spring Boot REST API** to provide an intelligent clinic management solution.
+A full-stack healthcare web application built using **React.js** and **Java Spring Boot**, integrating Artificial Intelligence for symptom-based disease prediction, doctor recommendations, and online appointment management. The application provides separate interfaces for patients and administrators, with a React frontend communicating with a Spring Boot REST API.
 
 ---
 
@@ -31,11 +31,11 @@ A full-stack healthcare web application that combines **Artificial Intelligence*
 
 # 📖 Project Overview
 
-The **AI-Powered Clinic Management System** is a full-stack healthcare web application built with **React (Vite)** and **Java Spring Boot**. It simplifies clinic operations while using **Machine Learning** for symptom-based disease prediction.
+The **AI-Powered Clinic Management System** is a full-stack healthcare web application developed using **React (Vite)** and **Java Spring Boot**. It simplifies clinic operations by integrating **Machine Learning** for symptom-based disease prediction.
 
-Patients can predict a likely condition from selected symptoms, see the recommended doctor specialization and book a time slot online. Administrators manage doctors, time slots, appointments and patient records from a dedicated dashboard.
+Patients can select symptoms to receive a predicted condition, view the recommended doctor specialization, and book appointments by selecting available time slots. Administrators can manage doctors, time slots, appointments, and patient records through a dedicated dashboard.
 
-The React frontend talks to the Spring Boot **REST API** over Axios with session-based authentication, and the API stores data through **Spring Data JPA** and **Hibernate**.
+The React frontend communicates with the Spring Boot **REST API** using **Axios**, with session-based authentication for secure access. The backend handles business logic and manages application data using **Spring Data JPA** and **Hibernate**.
 
 ---
 
@@ -76,11 +76,14 @@ The React frontend talks to the Spring Boot **REST API** over Axios with session
 
 ## 🔐 Security
 
+- Spring Security Integration
+- JWT-Based Authentication
 - BCrypt Password Hashing
-- Session-Based Authentication (`JSESSIONID`)
 - Role-Based Access Control (PATIENT / ADMIN)
 - Self-Registration Limited to PATIENT
-- Protected Routes in React and API Interceptor in Spring Boot
+- Protected Routes in React
+- JWT Token Handling Using Axios Interceptors
+- Secure API Endpoint Access
 
 ---
 
@@ -90,6 +93,7 @@ The React frontend talks to the Spring Boot **REST API** over Axios with session
 |-----------|------------|
 | Programming Languages | Java 17, JavaScript |
 | Backend Framework | Spring Boot 4 (REST API) |
+| Security | Spring Security, JWT, BCrypt |
 | ORM | Hibernate & Spring Data JPA |
 | Frontend | React 19, Vite, React Router, Axios |
 | Styling | Bootstrap 5, Bootstrap Icons, CSS |
@@ -99,7 +103,6 @@ The React frontend talks to the Spring Boot **REST API** over Axios with session
 | Containerization | Docker |
 | Version Control | Git & GitHub |
 | Continuous Integration | GitHub Actions |
-
 ---
 
 # 🏗 System Architecture
@@ -110,12 +113,15 @@ The React frontend talks to the Spring Boot **REST API** over Axios with session
                         ▼
             React + Vite Frontend (5173)
                         │
-                        │  Axios + JSESSIONID Cookie
+                        │  Axios + JWT Token
                         ▼
           Spring Boot REST API (8080)
                         │
                         ▼
-          Session Interceptor → Controllers
+             Spring Security + JWT
+                        │
+                        ▼
+                   Controllers
                         │
                         ▼
                   Service Layer
@@ -126,9 +132,8 @@ The React frontend talks to the Spring Boot **REST API** over Axios with session
       (Naïve Bayes)                │
                                    ▼
                              MySQL Database
-```
 
----
+```
 
 ## 📖 Architecture Explanation
 
@@ -139,31 +144,46 @@ Built with **React**, **Vite** and **Bootstrap**.
 **Responsibilities**
 
 - Pages & Components
-- Client-Side Routing
+- Client-Side Routing using React Router
 - Protected Patient and Admin Routes
-- Authentication State (`AuthContext`)
+- Authentication State Management (`AuthContext`)
+- API Communication using Axios
+
+---
+
+### 🔐 Security Layer
+
+Implemented using **Spring Security** and **JWT**.
+
+**Responsibilities**
+
+- Authenticate Users Using JWT
+- Validate JWT Tokens for Protected API Requests
+- Role-Based Authorization (PATIENT / ADMIN)
+- Secure API Endpoints
+- Password Hashing Using BCrypt
 
 ---
 
 ### 🎯 Controller Layer
 
-REST controllers receive HTTP requests and return JSON.
+REST controllers receive HTTP requests and return JSON responses.
 
 **Responsibilities**
 
 - Handle API Requests
 - Process User Input
-- Return Responses and Error Messages
+- Return JSON Responses and Error Messages
 
 ---
 
 ### ⚙ Service Layer
 
-Contains the business logic.
+Contains the application's business logic.
 
 **Responsibilities**
 
-- Authentication
+- Authentication and User Management
 - Disease Prediction
 - Appointment Booking
 - Doctor and Time Slot Management
@@ -174,33 +194,41 @@ Contains the business logic.
 
 Communicates with the database using **Spring Data JPA** and **Hibernate**.
 
----
+**Responsibilities**
 
+- Database Operations
+- CRUD Operations
+- Data Retrieval and Persistence
+  
 # 🔄 Project Workflow
 
 ```text
-Login / Register
-       │
-       ▼
-Select Symptoms
-       │
-       ▼
-Disease Prediction
-       │
-       ▼
-Doctor Recommendation
-       │
-       ▼
-Select Doctor
-       │
-       ▼
-Choose Date & Time Slot
-       │
-       ▼
-Book Appointment
-       │
-       ▼
-View / Cancel Appointment
+       Login / Register
+              │
+              ▼
+     JWT Authentication
+              │
+              ▼
+       Select Symptoms
+              │
+              ▼
+      AI Disease Prediction
+        (Naïve Bayes)
+              │
+              ▼
+     Doctor Recommendation
+              │
+              ▼
+         Select Doctor
+              │
+              ▼
+    Choose Date & Time Slot
+              │
+              ▼
+       Book Appointment
+              │
+              ▼
+    View / Cancel Appointment
 ```
 
 ---
@@ -219,9 +247,11 @@ clinic-management-react-springboot
 │   │   ├── repository
 │   │   ├── service
 │   │   └── ClinicApplication.java
+│   │
 │   ├── src/main/resources
 │   │   ├── application.properties
 │   │   └── diseases.csv
+│   │
 │   ├── Dockerfile
 │   └── pom.xml
 │
@@ -235,6 +265,7 @@ clinic-management-react-springboot
 │   │   ├── services
 │   │   ├── styles
 │   │   └── utils
+│   │
 │   ├── Dockerfile
 │   ├── nginx.conf
 │   └── package.json
@@ -244,64 +275,27 @@ clinic-management-react-springboot
 
 ---
 
-# 🖥 System User Interface
-
-| Interface | React Page |
-|---|---|
-| 🔐 Login / Register | `Login`, `Register` |
-| 🏠 Patient Dashboard | `Dashboard` |
-| 🤖 Disease Prediction & Result | `Predict`, `PredictResult` |
-| 📅 Appointment Booking | `SelectDoctor`, `SelectSlot` |
-| ✅ My Appointments | `Appointments` |
-| 👤 Profile | `Profile` |
-| 🛠 Admin Dashboard | `admin/AdminDashboard` |
-| 👨‍⚕ Doctor Management | `admin/DoctorForm`, `admin/ViewDoctors`, `admin/DoctorSlots` |
-| 📋 Appointments & Patients | `admin/AdminAppointments`, `admin/AdminPatients` |
-
----
-
-# 🔌 REST API
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register`, `/login`, `/logout` | Authentication |
-| GET | `/api/auth/me` | Current user |
-| GET | `/api/symptoms` | List symptoms |
-| POST | `/api/predict` | Predict disease |
-| GET | `/api/doctors`, `/api/doctors/{id}`, `/api/doctors/{id}/slots` | Doctors and slots |
-| GET, POST | `/api/appointments` | View and book appointments |
-| DELETE | `/api/appointments/{id}` | Cancel appointment |
-| GET | `/api/profile` | Patient profile |
-| GET | `/api/admin/stats` | Dashboard statistics |
-| POST, PUT, DELETE | `/api/admin/doctors` | Manage doctors (`/{id}` for update and delete) |
-| GET, POST | `/api/admin/doctors/{id}/slots` | Manage slots |
-| DELETE | `/api/admin/slots/{id}` | Delete slot |
-| GET, DELETE | `/api/admin/appointments`, `/api/admin/patients` | Records (`/{id}` for delete) |
-| GET | `/health` | Health check |
-
----
 
 # 🗄 Database Design
 
 | Table | Columns |
 |---|---|
-| 👤 users | id, username, password (BCrypt), role |
-| 👨‍⚕ doctor | id, name, specialization |
-| 🕒 time_slot | id, doctor_id, start_time, end_time, booked |
-| 📅 appointment | id, patient_id, doctor_id, timeslot_id, date |
-| 🦠 disease | id, name, required_specialization |
-| 🤒 symptom | id, name |
+| 👤 `users` | id, username, password (BCrypt), role |
+| 👨‍⚕️ `doctor` | id, name, specialization |
+| 🕒 `time_slot` | id, doctor_id, start_time, end_time, booked |
+| 📅 `appointment` | id, patient_id, doctor_id, timeslot_id, date |
+| 🦠 `disease` | id, name, required_specialization |
+| 🤒 `symptom` | id, name |
 
 ### 🔗 Relationship Summary
 
 | Relationship | Type |
-|--------------|------|
+|---|---|
 | User → Appointment | One-to-Many |
 | Doctor → Appointment | One-to-Many |
 | Doctor → TimeSlot | One-to-Many |
 | TimeSlot → Appointment | One-to-One |
 | Disease ↔ Symptom | Many-to-Many |
-
 ---
 
 # 🤖 Disease Prediction Module
@@ -423,29 +417,6 @@ docker run -p 8080:8080 \
 ```
 
 > On Linux, also add `--add-host=host.docker.internal:host-gateway`.
-
----
-
-# 📊 GitHub Actions Pipeline
-
-Workflow file: `.github/workflows/ci.yml`
-
-```text
-Git Push / Pull Request → Checkout → Setup Java 17 → Maven Cache → Package JAR
-```
-
-| Stage | Description |
-|--------|-------------|
-| Checkout | Download the repository |
-| Setup Java | Install JDK 17 |
-| Cache Maven | Speed up builds |
-| Package | Compile and generate the JAR (tests skipped) |
-
----
-
-# ⚠ Known Limitation
-
-A time slot has a single `booked` flag, not a per-date one. Once booked, it is unavailable on every date until the appointment is cancelled.
 
 ---
 
